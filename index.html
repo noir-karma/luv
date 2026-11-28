@@ -33,9 +33,14 @@
     <button type="button" class="back" aria-label="돌아가기">← BACK</button>
     <div class="figure"></div>
     <aside class="sheet">
-      <h2 class="nm"></h2>
-      <div class="field" data-k="appearance"><div class="lab">외형</div><div class="box"></div></div>
-      <div class="field" data-k="outfit"><div class="lab">의상</div><div class="box"></div></div>
+      <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+      <div class="head"><span class="no"></span><h2 class="nm"></h2></div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-t="appearance" class="on">외형</button>
+        <button type="button" role="tab" data-t="outfit">의상</button>
+      </div>
+      <div class="field on" data-k="appearance"><div class="box"></div></div>
+      <div class="field" data-k="outfit"><div class="box"></div></div>
       <div class="btns">
         <button type="button" data-k="appearance">외형 복사</button>
         <button type="button" data-k="outfit">의상 복사</button>

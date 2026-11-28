@@ -117,9 +117,17 @@
     return c[k] || "";
   }
 
+  function setTab(k) {
+    stage.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === k));
+    stage.querySelectorAll(".field").forEach((f) => f.classList.toggle("on", f.dataset.k === k));
+  }
+  stage.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.t)));
+
   function fillStage(c) {
     cur = c;
     nameEl.textContent = c.name;
+    stage.querySelector(".sheet .no").textContent = String(CHARS.indexOf(c) + 1).padStart(2, "0");
+    setTab("appearance");
     figure.replaceChildren();            // 전신 이미지 (투명 PNG, 프레임 없음)
     if (c.figure) {
       const img = new Image();
