@@ -274,9 +274,6 @@ body.ready .top { opacity: 1; }
 
 /* ───────── 폰 화면 ───────── */
 @media (max-width: 640px) {
-  #loader .hudring { width: 150vw; }
-  #loader .fr { width: 48px; height: 48px; top: 14px; } #loader .fr.bl, #loader .fr.br { top: auto; bottom: 14px; }
-  #loader .hudtxt.l { left: 70px; } #loader .hudtxt.r { display: none; }
   .top { padding: 18px 5vw 0; }
   #app {
     --ph: calc(100vh - 70px - 3vh);
@@ -330,38 +327,11 @@ body::before {                      /* 전체 배경: 아주 옅은 청해파 �
   background: radial-gradient(circle, rgba(201,162,75,.07), transparent 68%);
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-#loader .hudring {
-  position: absolute; left: 50%; top: calc(50% - 16px); width: min(96vh, 98vw); aspect-ratio: 1;
-  transform: translate(-50%, -50%); pointer-events: none; opacity: .9;
+#loader::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: min(86vh, 90vw); aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(201,162,75,.16);
+  box-shadow: 0 0 0 26px rgba(201,162,75,.03), inset 0 0 0 26px rgba(201,162,75,.03);
 }
-#loader .hudring g { transform-box: fill-box; transform-origin: center; }
-#loader .hudring circle, #loader .hudring path { fill: none; stroke: var(--gold); }
-#loader .hudring .t { stroke-width: 1; opacity: .45; }
-#loader .hudring .seg { opacity: .8; }
-#loader .hudring .dot { fill: var(--gold); stroke: none; }
-.r1 { animation: spin 38s linear infinite; }
-.r2 { animation: spin 60s linear infinite reverse; }
-.r3 { animation: spin 26s linear infinite reverse; }
-.r4 { animation: spin 18s linear infinite; }
-.r5 { animation: spin 90s linear infinite; }
-#loader .fr {
-  position: absolute; width: 72px; height: 72px; background: var(--corner) no-repeat center / contain; opacity: .8;
-}
-#loader .fr.tl { top: 22px; left: 22px; }
-#loader .fr.tr { top: 22px; right: 22px; transform: scaleX(-1); }
-#loader .fr.bl { bottom: 22px; left: 22px; transform: scaleY(-1); }
-#loader .fr.br { bottom: 22px; right: 22px; transform: scale(-1, -1); }
-#loader .hudtxt {
-  position: absolute; bottom: 34px; font-size: .58rem; line-height: 1.9; letter-spacing: .3em; color: var(--gold); opacity: .6;
-  animation: blink 2.4s steps(2, jump-none) infinite;
-}
-#loader .hudtxt.l { left: 110px; } #loader .hudtxt.r { right: 110px; text-align: right; }
-@keyframes blink { 50% { opacity: .35; } }
-#loader .track::before, #loader .track::after {      /* 바 양끝 사선 줄무늬 */
-  content: ""; position: absolute; top: -4px; width: 34px; height: 10px;
-  background: repeating-linear-gradient(115deg, var(--gold) 0 3px, transparent 3px 7px); opacity: .7;
-}
-#loader .track::before { left: -48px; } #loader .track::after { right: -48px; }
 
 /* 게임 상태창: 아르데코 모서리 + 눈금 + 라벨 */
 .sheet .cn {
@@ -417,7 +387,6 @@ body::after {
 
 /* 움직임을 줄이는 설정이면 애니메이션 없이 바로 보여줘요 */
 @media (prefers-reduced-motion: reduce) {
-  #loader .hudring g, #loader .hudtxt { animation: none; }
   .mon::before { animation: none; }
   .card { opacity: 1; }
   #app.play .card, #app.play .card::before { animation: none; }

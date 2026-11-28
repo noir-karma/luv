@@ -263,7 +263,6 @@
   const runner = loader.querySelector(".runner");
   const pct = loader.querySelector(".pct");
   const label = loader.querySelector(".label");
-  const hx = loader.querySelector(".hx");
 
   runner.textContent = SITE.loadingIcon || "✦";
 
@@ -301,7 +300,6 @@
         fill.style.width = p * 100 + "%";
         runner.style.left = p * 100 + "%";
         pct.textContent = Math.round(p * 100) + "%";
-        hx.textContent = "0x" + Math.round(p * 255).toString(16).toUpperCase().padStart(2, "0");
         done ? resolve() : requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
