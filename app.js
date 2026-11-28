@@ -85,12 +85,18 @@
 
       const label = el("div", "label");
       label.appendChild(el("span", "nm", c.name));
+      const orn = SITE.cardOrnament !== false;   // data.js에서 false로 하면 판 장식이 사라져요
       a.append(
         photo(c.image, c.name),
         el("div", "shade"),
         el("span", "no", String(i + 1).padStart(2, "0")),
         label
       );
+      if (orn) {
+        const pat = el("div", "pat");
+        const o1 = el("i", "orn a"), o2 = el("i", "orn b");
+        a.append(pat, o1, o2);
+      }
       app.appendChild(a);
     });
     if (!CHARS.length) app.appendChild(el("div", "empty", "아직 등록된 캐릭터가 없어요."));

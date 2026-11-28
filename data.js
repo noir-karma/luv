@@ -8,6 +8,7 @@ window.DATA = {
   SITE: {
     title: "ARCHIVE",            // 브라우저 탭에 보이는 이름
     subtitle: "Select Character", // 오른쪽 위 작은 글자 (지우고 "" 로 두면 사라져요)
+    cardOrnament: true,   // 선택창 판의 금색 모서리·문양 (false면 사라져요)
     loadingIcon: "✦"             // 로딩 바를 따라 달리는 아이콘 (이모지도 가능: 🥀 🕊️ 🗝️ ...)
   },
 
