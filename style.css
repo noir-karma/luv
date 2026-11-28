@@ -109,17 +109,19 @@ body.ready .top { opacity: 1; }
   position: absolute; z-index: 2; top: 18px; left: 20px;
   font-family: var(--serif); font-size: .9rem; letter-spacing: .3em; color: var(--gold);
 }
-/* 영문 이름: 아래쪽 사선 모서리에 붙여서, 판과 같은 각도로 눕혀요 */
+/* 영문 이름: 판의 왼쪽 사선 옆에 세로로 세워요.
+   .label 이 판의 왼쪽 사선과 같은 각도로 기울어 있어서, 글자가 사선을 따라 비스듬히 내려가요. */
 .card .label {
-  position: absolute; z-index: 2; left: calc(var(--sk) + 14px); bottom: 3.6vh;
-  transform: skewX(var(--deg)); transform-origin: left bottom;
+  position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 100%; pointer-events: none;
+  transform: skewX(var(--deg)); transform-origin: left top;
 }
 .card .nm {
-  display: block; white-space: nowrap; text-transform: uppercase; line-height: 1;
+  position: absolute; left: 22px; bottom: 4vh; display: block;
+  writing-mode: vertical-rl; white-space: nowrap; text-transform: uppercase; line-height: 1;
   font-family: var(--serif); font-weight: 600; letter-spacing: .14em;
-  font-size: clamp(1.1rem, 2.2vw, 2rem);
-  font-size: max(1rem, min(2.4rem, calc((100cqw - var(--sk) - 30px) / (var(--n, 7) * .8))));   /* 판이 좁아져도 이름이 안 잘려요 */
-  color: #d9d3c3; transition: color .3s, letter-spacing .5s cubic-bezier(.2,.8,.2,1);
+  font-size: min(3rem, calc((var(--ph) - 130px) / (var(--n, 7) * .95)));   /* 이름이 길어도 판 높이 안에 들어와요 */
+  color: #d9d3c3; text-shadow: 0 0 12px rgba(0,0,0,.75);
+  transition: color .3s, letter-spacing .5s cubic-bezier(.2,.8,.2,1);
 }
 .card::after {                       /* 아래쪽 금빛 줄 */
   content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold);

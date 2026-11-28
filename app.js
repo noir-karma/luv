@@ -63,6 +63,7 @@
     CHARS.forEach((c, i) => {
       const a = el("a", "card");
       a.style.setProperty("--i", i);
+      a.style.setProperty("--n", Math.max(4, c.name.length));   // 이름 글자 수 (세로 이름 크기 조절용)
       a.href = `#/${encodeURIComponent(c.id)}`;
       a.addEventListener("click", (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
