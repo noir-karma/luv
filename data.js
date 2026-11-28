@@ -18,8 +18,8 @@ window.DATA = {
       name: "NOIR",                     // 선택창 모서리에 들어가는 영문 이름
       image: "images/noir.jpg",         // 선택창 판에 들어가는 사진 (세로로 긴 사진, 얼굴이 위쪽에)
       figure: "images/noir-full.png",   // 캐릭터 화면 왼쪽 전신 (투명 PNG)
-      appearance: `여기에 NOIR의 외형 프롬프트를 붙여넣으세요.`,
-      outfit: `여기에 NOIR의 의상 프롬프트를 붙여넣으세요.`
+      appearance: `girl, elegant woman, pale skin, slim, small breasts::, 1.8::black eyepatch over left eye, long straight black hair, center part::, long side hair, -2::bangs::, 1.2::forehead visible::, long side locks, black eye, half-closed eye, smiling eye, playful smirk, cold expression, dangerous atmosphere, 1.5::no glare::,  -2::Exposure::, `,
+      outfit: `black leather jacket over shoulders,  black officer uniform, high-neck black tactical jacket, structured shoulders, black gloves, black pleated skirt, black thighhighs, sheer stockings, black military boots`
     },
     {
       id: "karma",
