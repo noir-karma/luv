@@ -82,7 +82,6 @@ body.ready .top { opacity: 1; }
   position: relative; display: block; flex: 1 1 0; min-width: 0; background: #0f0f0f; cursor: pointer;
   margin-left: calc(var(--sk) * -1 + 10px);
   clip-path: polygon(0 0, calc(100% - var(--sk)) 0, 100% 100%, var(--sk) 100%);
-  transition: flex-grow .6s cubic-bezier(.2,.8,.2,1);
   container-type: inline-size;       /* 판 너비에 맞춰 이름 크기를 조절하려고 */
   opacity: 0; outline: none;
 }
@@ -95,9 +94,9 @@ body.ready .top { opacity: 1; }
 }
 .card .ph::after { font-size: clamp(6rem, 16vw, 14rem); opacity: .14; transition: opacity .6s; }
 .card .ph img {
-  object-position: center top; transform: scale(1.08);
+  object-position: center top;
   filter: grayscale(1) brightness(.5) contrast(1.05);
-  transition: filter .6s ease, transform .9s cubic-bezier(.2,.8,.2,1);
+  transition: filter .6s ease;
 }
 .card .shade {
   position: absolute; inset: 0; pointer-events: none; z-index: 1;
@@ -121,7 +120,7 @@ body.ready .top { opacity: 1; }
   font-family: var(--serif); font-weight: 600; letter-spacing: .14em;
   font-size: min(3rem, calc((var(--ph) - 130px) / (var(--n, 7) * .95)));   /* 이름이 길어도 판 높이 안에 들어와요 */
   color: #d9d3c3; text-shadow: 0 0 12px rgba(0,0,0,.75);
-  transition: color .3s, letter-spacing .5s cubic-bezier(.2,.8,.2,1);
+  transition: color .3s;
 }
 .card::after {                       /* 아래쪽 금빛 줄 */
   content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold);
@@ -134,14 +133,13 @@ body.ready .top { opacity: 1; }
 
 /* 처음엔 흑백, 마우스를 올리면 색이 들어오고 그 칸이 넓게 열려요 */
 @media (hover: hover) and (min-width: 641px) {
-  .card:hover, .card:focus-visible { flex-grow: 1.8; }
   #app:has(.card:hover) .card:not(:hover) .ph img { filter: grayscale(1) brightness(.3); }
 }
 @media (hover: hover) {
-  .card:hover .ph img, .card:focus-visible .ph img { filter: none; transform: scale(1); }
+  .card:hover .ph img, .card:focus-visible .ph img { filter: none; }
   .card:hover .ph::before, .card:focus-visible .ph::before { opacity: 1; }
   .card:hover .ph::after, .card:focus-visible .ph::after { opacity: .3; }
-  .card:hover .nm, .card:focus-visible .nm { color: var(--gold-soft); letter-spacing: .19em; }
+  .card:hover .nm, .card:focus-visible .nm { color: var(--gold-soft); }
   .card:hover::after, .card:focus-visible::after { transform: scaleX(1); }
 }
 @media (hover: none) {               /* 터치 화면은 처음부터 살짝 색을 보여줘요 */
