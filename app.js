@@ -9,6 +9,14 @@
   const REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.title = SITE.title || "";
+
+  /* ───────── 이미지 저장·복사 방지 ─────────
+     프롬프트 글자 칸(.box) 말고는 우클릭 메뉴를 막고, 이미지를 끌어서 저장하는 것도 막아요.
+     (가볍게 막는 장치예요. 캡처나 개발자 도구까지는 막을 수 없어요.) */
+  document.addEventListener("contextmenu", (e) => { if (!e.target.closest(".box")) e.preventDefault(); });
+  document.addEventListener("dragstart", (e) => {
+    if (e.target.closest && e.target.closest("img, .card, .figure")) e.preventDefault();
+  });
   $("siteSub").textContent = SITE.subtitle || "";
 
   /* ───────── 작은 도우미 ───────── */
@@ -26,6 +34,7 @@
     if (src) {
       const img = new Image();
       img.alt = label || "";
+      img.draggable = false;
       img.onerror = () => img.remove();
       img.src = src;
       box.appendChild(img);
@@ -115,6 +124,7 @@
     if (c.figure) {
       const img = new Image();
       img.alt = c.name;
+      img.draggable = false;
       img.onerror = () => img.remove();
       img.src = c.figure;
       figure.appendChild(img);
