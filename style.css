@@ -385,29 +385,22 @@ body::after {
 }
 
 
-/* ───────── 복사 버튼: 게임 HUD 프레임 (깎인 모서리 + 굵은 강조 바 + 사선 줄무늬) ───────── */
+/* ───────── 복사 버튼: 배경 투명, 가장자리 모서리 장식만 (아르데코) ───────── */
 .btns button {
-  --ac: var(--gold); --in: #0c0b09;
-  position: relative; isolation: isolate; border: 0; padding: 16px 0; color: var(--gold);
-  background: rgba(201,162,75,.55);
-  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+  position: relative; isolation: isolate; border: 0; padding: 16px 0; color: var(--gold); background: transparent;
+  transition: background .25s, color .25s;
 }
-.btns button::before {                                 /* 안쪽 면 */
-  content: ""; position: absolute; z-index: -1; inset: 1px; background: var(--in);
-  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); transition: background .25s;
+.btns button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22 fill=%22none%22 stroke=%22%23c9a24b%22 stroke-linecap=%22square%22%3E%3Cg transform=%22%22%3E%3Cpath d=%22M1 27V9L9 1H27%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M6 27V13L13 6H27%22 stroke-width=%22.8%22 opacity=%22.65%22/%3E%3Cpath d=%22M1 17H5%22 stroke-width=%22.8%22/%3E%3Crect x=%222.2%22 y=%222.2%22 width=%223.2%22 height=%223.2%22 fill=%22%23c9a24b%22 stroke=%22none%22 transform=%22rotate(45 3.8 3.8)%22/%3E%3C/g%3E%3C/svg%3E") no-repeat left top / 26px 26px, url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22 fill=%22none%22 stroke=%22%23c9a24b%22 stroke-linecap=%22square%22%3E%3Cg transform=%22translate(28 0) scale(-1 1)%22%3E%3Cpath d=%22M1 27V9L9 1H27%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M6 27V13L13 6H27%22 stroke-width=%22.8%22 opacity=%22.65%22/%3E%3Cpath d=%22M1 17H5%22 stroke-width=%22.8%22/%3E%3Crect x=%222.2%22 y=%222.2%22 width=%223.2%22 height=%223.2%22 fill=%22%23c9a24b%22 stroke=%22none%22 transform=%22rotate(45 3.8 3.8)%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right top / 26px 26px,
+              url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22 fill=%22none%22 stroke=%22%23c9a24b%22 stroke-linecap=%22square%22%3E%3Cg transform=%22translate(0 28) scale(1 -1)%22%3E%3Cpath d=%22M1 27V9L9 1H27%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M6 27V13L13 6H27%22 stroke-width=%22.8%22 opacity=%22.65%22/%3E%3Cpath d=%22M1 17H5%22 stroke-width=%22.8%22/%3E%3Crect x=%222.2%22 y=%222.2%22 width=%223.2%22 height=%223.2%22 fill=%22%23c9a24b%22 stroke=%22none%22 transform=%22rotate(45 3.8 3.8)%22/%3E%3C/g%3E%3C/svg%3E") no-repeat left bottom / 26px 26px, url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22 fill=%22none%22 stroke=%22%23c9a24b%22 stroke-linecap=%22square%22%3E%3Cg transform=%22translate(28 28) scale(-1 -1)%22%3E%3Cpath d=%22M1 27V9L9 1H27%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M6 27V13L13 6H27%22 stroke-width=%22.8%22 opacity=%22.65%22/%3E%3Cpath d=%22M1 17H5%22 stroke-width=%22.8%22/%3E%3Crect x=%222.2%22 y=%222.2%22 width=%223.2%22 height=%223.2%22 fill=%22%23c9a24b%22 stroke=%22none%22 transform=%22rotate(45 3.8 3.8)%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right bottom / 26px 26px;
+  opacity: .75; transition: opacity .25s;
 }
-.btns button::after {                                  /* 강조 바·사선·옆 탭 */
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: .25s;
-  background:
-    linear-gradient(var(--ac), var(--ac)) no-repeat center top / 34% 3px,
-    linear-gradient(var(--ac), var(--ac)) no-repeat 78% bottom / 22% 3px,
-    repeating-linear-gradient(115deg, var(--ac) 0 2px, transparent 2px 5px) no-repeat 12px calc(100% - 5px) / 24px 6px,
-    linear-gradient(var(--ac), var(--ac)) no-repeat left center / 3px 38%,
-    linear-gradient(var(--ac), var(--ac)) no-repeat right center / 3px 38%;
-}
-.btns button:hover, .btns button.done { --ac: #0a0a0a; --in: var(--gold); background: var(--gold); color: #0a0a0a; }
-.btns .main { --ac: #0a0a0a; --in: var(--gold); background: var(--gold); color: #0a0a0a; }
-.btns .main:hover, .btns .main.done { --in: var(--gold-soft); background: var(--gold-soft); }
+.btns button:hover, .btns button.done { background: rgba(201,162,75,.14); border-color: transparent; color: var(--gold-soft); }
+.btns button:hover::before, .btns button.done::before { opacity: 1; }
+.btns .main { background: transparent; border-color: transparent; color: var(--gold-soft); font-weight: 500; }
+.btns .main::before { opacity: 1; }
+.btns .main:hover, .btns .main.done { background: rgba(201,162,75,.24); border-color: transparent; }
 
 /* 움직임을 줄이는 설정이면 애니메이션 없이 바로 보여줘요 */
 @media (prefers-reduced-motion: reduce) {
