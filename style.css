@@ -385,30 +385,29 @@ body::after {
 }
 
 
-/* ───────── 복사 버튼: 육각 문양 모양 + 양끝 ◆ ───────── */
+/* ───────── 복사 버튼: 게임 HUD 프레임 (깎인 모서리 + 굵은 강조 바 + 사선 줄무늬) ───────── */
 .btns button {
-  --cut: 16px; position: relative; isolation: isolate; border: 0; padding: 15px 0;
-  background: rgba(201,162,75,.6); color: var(--gold);
-  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%);
+  --ac: var(--gold); --in: #0c0b09;
+  position: relative; isolation: isolate; border: 0; padding: 16px 0; color: var(--gold);
+  background: rgba(201,162,75,.55);
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
 }
-.btns button::before {
-  content: ""; position: absolute; z-index: -1; inset: 1px; background: #0c0b09;
-  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%); transition: background .25s;
+.btns button::before {                                 /* 안쪽 면 */
+  content: ""; position: absolute; z-index: -1; inset: 1px; background: var(--in);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); transition: background .25s;
 }
-.btns button::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: var(--gold); transition: background .25s;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2010%2010%22%3E%3Cpath%20d%3D%22M5%200L10%205L5%2010L0%205Z%22/%3E%3C/svg%3E") no-repeat left 17px center / 6px 6px, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2010%2010%22%3E%3Cpath%20d%3D%22M5%200L10%205L5%2010L0%205Z%22/%3E%3C/svg%3E") no-repeat right 17px center / 6px 6px;
-  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2010%2010%22%3E%3Cpath%20d%3D%22M5%200L10%205L5%2010L0%205Z%22/%3E%3C/svg%3E") no-repeat left 17px center / 6px 6px, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2010%2010%22%3E%3Cpath%20d%3D%22M5%200L10%205L5%2010L0%205Z%22/%3E%3C/svg%3E") no-repeat right 17px center / 6px 6px;
+.btns button::after {                                  /* 강조 바·사선·옆 탭 */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: .25s;
+  background:
+    linear-gradient(var(--ac), var(--ac)) no-repeat center top / 34% 3px,
+    linear-gradient(var(--ac), var(--ac)) no-repeat 78% bottom / 22% 3px,
+    repeating-linear-gradient(115deg, var(--ac) 0 2px, transparent 2px 5px) no-repeat 12px calc(100% - 5px) / 24px 6px,
+    linear-gradient(var(--ac), var(--ac)) no-repeat left center / 3px 38%,
+    linear-gradient(var(--ac), var(--ac)) no-repeat right center / 3px 38%;
 }
-.btns button:hover, .btns button.done { background: var(--gold); color: #0a0a0a; }
-.btns button:hover::before, .btns button.done::before { background: var(--gold); }
-.btns button:hover::after, .btns button.done::after { background: #0a0a0a; }
-.btns .main { background: var(--gold); color: #0a0a0a; }
-.btns .main::before { background: var(--gold); }
-.btns .main::after { background: #0a0a0a; }
-.btns .main:hover, .btns .main.done { background: var(--gold-soft); }
-.btns .main:hover::before, .btns .main.done::before { background: var(--gold-soft); }
+.btns button:hover, .btns button.done { --ac: #0a0a0a; --in: var(--gold); background: var(--gold); color: #0a0a0a; }
+.btns .main { --ac: #0a0a0a; --in: var(--gold); background: var(--gold); color: #0a0a0a; }
+.btns .main:hover, .btns .main.done { --in: var(--gold-soft); background: var(--gold-soft); }
 
 /* 움직임을 줄이는 설정이면 애니메이션 없이 바로 보여줘요 */
 @media (prefers-reduced-motion: reduce) {
